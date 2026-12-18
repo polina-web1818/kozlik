@@ -105,6 +105,7 @@ footer a{color:inherit}
 {
 // ---- куда приходят заявки (сервис FormSubmit; первую заявку нужно подтвердить по письму-активации)
 const MAIL_TO='dmitrojpajko@gmail.com';
+const MAIL_CC=''; // сюда можно вписать вторую почту, на неё придут копии заявок
 
 const $=i=>document.getElementById(i);
 try{history.scrollRestoration='manual'}catch(e){}
@@ -284,11 +285,12 @@ f.addEventListener('submit',async e=>{
  btn.disabled=true;msg.textContent='Отправляем…';
  try{
   const res=await fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({'Имя и фамилия':name,'Группа':group,'Почта':email,_replyto:email,_subject:'Запись на мастер-класс «Собери козлика»',_template:'table',_captcha:'false'})});
-  const j=await res.json();
-  if(!(j.success===true||j.success==='true'))throw new Error(j.message||'fail');
-  $('card').classList.add('sent');f.reset();msg.textContent='';
- }catch(err){msg.textContent='Не получилось отправить. Попробуй ещё раз чуть позже.'}
+   body:JSON.stringify({'Имя и фамилия':name,'Группа':group,'Почта':email,_replyto:email,_subject:'Запись на мастер-класс «Собери козлика»',_template:'table',_captcha:'false',...(MAIL_CC?{_cc:MAIL_CC}:{})})});
+  let j={};try{j=await res.json()}catch(_){}
+  if(j.success===true||j.success==='true'){$('card').classList.add('sent');f.reset();msg.textContent=''}
+  else if(/activat/i.test(j.message||'')){msg.textContent='Почти готово: организатору на почту пришло письмо «Activate Form». Нажмите в нём кнопку и отправьте заявку ещё раз.'}
+  else{msg.textContent='Не получилось отправить'+(j.message?': '+j.message:'')+'. Попробуй ещё раз чуть позже.'}
+ }catch(err){msg.textContent='Нет связи с сервером заявок. Проверь интернет и попробуй ещё раз.'}
  btn.disabled=false;
 });
 }
