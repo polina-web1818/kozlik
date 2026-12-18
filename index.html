@@ -104,8 +104,8 @@ footer a{color:inherit}
 <script>
 {
 // ---- куда приходят заявки (сервис FormSubmit; первую заявку нужно подтвердить по письму-активации)
-const MAIL_TO='dmitrojpajko@gmail.com';
-const MAIL_CC=''; // сюда можно вписать вторую почту, на неё придут копии заявок
+const MAIL_TO='polina18apa@gmail.com';
+const MAIL_CC='dmitrojpajko@gmail.com'; // сюда можно вписать вторую почту, на неё придут копии заявок
 
 const $=i=>document.getElementById(i);
 try{history.scrollRestoration='manual'}catch(e){}
@@ -288,7 +288,7 @@ f.addEventListener('submit',async e=>{
    body:JSON.stringify({'Имя и фамилия':name,'Группа':group,'Почта':email,_replyto:email,_subject:'Запись на мастер-класс «Собери козлика»',_template:'table',_captcha:'false',...(MAIL_CC?{_cc:MAIL_CC}:{})})});
   let j={};try{j=await res.json()}catch(_){}
   if(j.success===true||j.success==='true'){$('card').classList.add('sent');f.reset();msg.textContent=''}
-  else if(/activat/i.test(j.message||'')){msg.textContent='Почти готово: организатору на почту пришло письмо «Activate Form». Нажмите в нём кнопку и отправьте заявку ещё раз.'}
+  else if(/activat/i.test(j.message||'')){msg.textContent='Почти готово: на почту организатора пришло письмо «Activate Form». Нажмите в нём кнопку и отправьте заявку ещё раз.'}
   else{msg.textContent='Не получилось отправить'+(j.message?': '+j.message:'')+'. Попробуй ещё раз чуть позже.'}
  }catch(err){msg.textContent='Нет связи с сервером заявок. Проверь интернет и попробуй ещё раз.'}
  btn.disabled=false;
