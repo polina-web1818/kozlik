@@ -284,6 +284,9 @@ f.addEventListener('submit',async e=>{
  if(group.length<2){msg.textContent='Впиши свою группу';$('gr').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Проверь почту';$('em').focus();return}
  btn.disabled=true;msg.textContent='Отправляем…';
+ // copy for the teacher via FormSubmit (fire-and-forget, does not block the main send)
+ try{fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({'Имя и фамилия':name,'Группа':group,'Почта':email,_subject:'Запись на мастер-класс: '+name+' ('+group+')',_template:'table',_captcha:'false',_cc:MAIL_CC})}).catch(()=>{})}catch(_){}
  try{
   const c=new AbortController();const tm=setTimeout(()=>c.abort(),15000);
   const res=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
