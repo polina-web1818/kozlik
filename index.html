@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Собери козлика — мастер-класс</title>
+<meta name="claude:search" content="Лендинг новогоднего мастер-класса: студенты собирают напечатанного на 3D-принтере вязаного козлика, символ 2027 года. Красный фон, кремовые надписи. Козлик машет ушками и подмигивает, печатается слоями, собирается из деталей при прокрутке; внизу форма записи на почту.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Great Vibes";src:url(GreatVibes-Regular.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--bg:#a3111a;--ink:#f6e8c9;--dim:rgba(246,232,201,.68);--line:rgba(246,232,201,.24);--serif:"Great Vibes",cursive;--sans:"Onest",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.12;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.big{font:400 clamp(72px,13vw,170px)/1 var(--serif);margin:0}
+.mid{font:400 clamp(46px,7vw,92px)/1.05 var(--serif);margin:0}
+.small{font-size:clamp(16px,1.5vw,19px);color:var(--dim);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#seq{position:relative;height:560vh}
+html,body{overscroll-behavior:none}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;will-change:transform,opacity}
+canvas.g{width:min(78vh,92vw);height:min(78vh,92vw)}
+#c-print{width:min(60vh,70vw);height:min(60vh,70vw)}
+#intro-text{text-align:center;padding:0 20px}
+#intro-text .small{margin-top:22px;font-size:clamp(17px,1.7vw,21px)}
+.kick{font:400 clamp(32px,4.2vw,52px)/1 var(--serif);color:var(--dim);margin:0 0 6px}
+.cap{position:absolute;left:0;right:0;bottom:7vh;text-align:center;padding:0 20px}
+.num{display:block;font:600 13px/1 var(--sans);letter-spacing:.08em;color:var(--dim);margin-bottom:10px}
+.sub{font:400 clamp(14px,1.4vw,17px)/1.4 var(--sans);color:var(--dim);margin:8px auto 0;max-width:30em}
+#glow{position:absolute;left:50%;top:46%;width:min(70vh,90vw);height:min(70vh,90vw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.75),rgba(255,214,150,.35) 45%,rgba(255,200,140,0) 72%);filter:blur(18px);opacity:0;pointer-events:none}
+#spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#l-fx{z-index:0}#l-build,#l-wink{z-index:1}#l-wink{z-index:2}
+#l-wink .txt{position:absolute;left:0;right:0;top:9vh;text-align:center;padding:0 20px;opacity:0}
+#l-wink .small{margin-top:16px}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+.hint i{width:1px;height:30px;background:linear-gradient(var(--ink),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){#c-print{width:min(100vw,58vh);height:min(100vw,58vh)}#c-greet{width:min(108vw,64vh);height:min(108vw,64vh);margin-inline:calc((100vw - min(108vw,64vh))/2)}.cap{bottom:9vh}canvas.g{margin-top:-14vh}}
+</style>
+<section id="seq" aria-label="Мастер-класс">
+ <div class="stage">
+  <div class="layer" id="l-intro-text" style="opacity:0">
+   <div id="intro-text">
+    <p class="kick">Приглашаем на мастер-класс</p>
+    <h1 class="big">Собери козлика</h1>
+    <p class="small">символ 2027 года</p>
+   </div>
+  </div>
+  <div class="layer" id="l-greet"><canvas class="g" id="c-greet"></canvas></div>
+  <div class="layer" id="l-print" style="opacity:0"><canvas class="g" id="c-print"></canvas><div class="cap" id="print-cap"><span class="num">01</span><p class="mid">Вместе напечатаем модель</p></div></div>
+  <div class="layer" id="l-build" style="opacity:0"><canvas class="g" id="c-build"></canvas><div class="cap" id="bcap"><span class="num">02</span><p class="mid" id="build-cap">Соберём детали воедино</p></div></div>
+  <div class="layer" id="l-wink" style="opacity:0"><div class="txt"><span class="num">03</span><p class="mid">Готового заберёшь домой</p></div></div>
+  <div class="layer" id="l-fx"><div id="glow"></div><canvas id="spark"></canvas></div>
+ </div>
+</section>
+
+<style>
+#reg{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px 16px max(16px,env(safe-area-inset-bottom));overflow:hidden}
+#run{position:absolute;left:0;top:0;width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);pointer-events:none;opacity:.8;filter:blur(.6px)}
+.card{position:relative;z-index:2;width:min(460px,100%);padding:clamp(24px,4vw,38px);border-radius:28px;background:rgba(120,8,15,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);box-shadow:0 30px 80px rgba(60,0,5,.35)}
+.card h2{font:400 clamp(52px,7vw,70px)/1 var(--serif);margin:0 0 10px}
+.when{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--dim);margin:0 0 26px}
+.when b{color:var(--ink);font-weight:500}
+form{display:grid;gap:14px}
+label{display:grid;gap:7px;font-size:14px;color:var(--dim)}
+input,select{height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(246,232,201,.08);color:var(--ink);font:16px var(--sans);padding:0 16px;transition:border-color .2s,background .2s}
+input::placeholder{color:rgba(246,232,201,.4)}
+input:focus,select:focus{outline:none;background:rgba(246,232,201,.13);border-color:var(--ink)}
+select option{color:#222}
+button{height:56px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 17px var(--sans);cursor:pointer;margin-top:6px;transition:transform .2s}
+button:hover{transform:translateY(-2px)}button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:default;transform:none}
+.msg{min-height:1.4em;font-size:15px;margin:0}
+.ok{display:none}.sent form{display:none}.sent .ok{display:block}
+.ok h3{font:400 54px/1 var(--serif);margin:6px 0 10px}.ok p{margin:0;color:var(--dim)}
+#replay{position:fixed;top:12px;right:12px;z-index:60;height:34px;padding:0 14px;margin:0;border-radius:999px;font:500 13px var(--sans);background:rgba(246,232,201,.14);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
+footer{text-align:center;font-size:12px;color:var(--dim);padding:12px 20px 0;position:relative;z-index:2}
+footer a{color:inherit}
+</style>
+<section id="reg">
+ <canvas id="run" aria-hidden="true"></canvas>
+ <div class="card" id="card">
+  <h2>Записаться</h2>
+  <p class="when"><b>25 декабря</b><span>17:15 — 20:00</span><span>3 курс, группа ДВ</span></p>
+  <form id="f" novalidate>
+   <label>Имя и фамилия<input id="nm" name="name" autocomplete="name"></label>
+   <label>Группа<input id="gr" name="group" autocomplete="off"></label>
+   <label>Почта<input id="em" name="email" type="email" autocomplete="email"></label>
+   <button type="submit" id="btn">Записаться</button>
+   <p class="msg" id="msg" role="status"></p>
+  </form>
+  <div class="ok"><h3>Ты в списке</h3><p>Ждём 25 декабря в 17:15. Детали пришлём на почту.</p></div>
+ </div>
+</section>
+
+<script>
+{
+// ---- куда приходят заявки (сервис FormSubmit; первую заявку нужно подтвердить по письму-активации)
+const MAIL_TO='dmitrojpajko@gmail.com';
+
+const $=i=>document.getElementById(i);
+try{history.scrollRestoration='manual'}catch(e){}
+scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---- frame sequences
+const N={d:22,h:12,q:84,s:36,w:24};
+const F={};
+const load=(k)=>{if(F[k])return F[k];const arr=F[k]=new Array(N[k]);arr.n=0;
+ for(let i=0;i<N[k];i++){const im=new Image();im.decoding='async';im.onload=()=>{arr[i]=im;arr.n++};im.src=`${k}_${String(i).padStart(3,'0')}.webp`}return arr};
+const pick=(k,i)=>{const a=F[k];if(!a)return null;i=Math.max(0,Math.min(N[k]-1,Math.round(i)));if(a[i])return a[i];for(let d=1;d<N[k];d++){if(a[i-d])return a[i-d];if(a[i+d])return a[i+d]}return null};
+const cvs={};
+const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}};
+const paint=(id,k,i)=>{const c=$(id),im=pick(k,i);if(!im)return;if(cvs[id]===im&&c.width)return;fit(c);const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cvs[id]=im};
+addEventListener('resize',()=>{for(const k in cvs)cvs[k]=null});
+
+// load order: intro first, then the rest
+['d','h'].forEach(load);
+const later=()=>['q','s','w'].forEach(load);
+if(document.readyState==='complete')setTimeout(later,600);else addEventListener('load',()=>setTimeout(later,300));
+
+// ---- intro: drops from above, knocks on the floor, wobbles, faces the viewer, winks → dissolves → text
+const greet=$('l-greet'),introText=$('l-intro-text'),cg=$('c-greet');
+let introDone=false,introT0=null;
+const FPS=24,DT=21/FPS,HOLD=0.15,FADE=0.45;
+const skipIntro=()=>{if(introDone)return;introDone=true;greet.style.opacity=0};
+// restart from the very beginning whenever the page is shown again (reopened preview, back to page)
+const restart=()=>{if(anim)cancelAnimationFrame(anim);anim=null;page=0;scrollTo(0,0);introDone=false;introT0=null;greet.style.opacity=0;cg.style.filter='';cg.style.transform='';cvs['c-greet']=null;
+ const c=cg.getContext('2d');c.clearRect(0,0,cg.width,cg.height);textShown=0;winkPlay=null;winkWasIn=false;printT=0;buildGo=false;bT=0;spinT0=null;played=false;unlock()};
+const embedded=window.top!==window;
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(embedded||Date.now()-hiddenAt>30*60e3)restart()});
+addEventListener('pageshow',e=>{if(e.persisted)restart()});
+if(embedded&&'IntersectionObserver' in window){let seen=true;new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!seen)restart();seen=e.isIntersecting}}).observe(document.body)}
+if(embedded){const b=document.createElement('button');b.id='replay';b.type='button';b.textContent='↻ сначала';b.setAttribute('aria-label','Показать сначала');b.addEventListener('click',restart);document.body.appendChild(b)}
+let tiny=false;addEventListener('resize',()=>{const t=innerWidth<50||innerHeight<50;if(tiny&&!t)restart();tiny=t});
+const FALL=0.42,LAND=9/FPS,LIE=0.5,WINK=12/FPS;
+const introFrame=now=>{
+ if(introDone)return;
+ const ready=F.d.n>=N.d;
+ if(introT0===null){if(ready||now>7000)introT0=now;return}
+ const T1=FALL,T2=T1+LAND,T3=T2+LIE,T4=T3+WINK,T5=T4+HOLD,T6=T5+FADE;
+ const t=still?T6:(now-introT0)/1000;
+ if(t<T1){const u=t/FALL;paint('c-greet','d',0);greet.style.opacity=1;cg.style.transform=`translateY(${-(1-u*u)*110}vh)`}
+ else if(t<T2){cg.style.transform='';paint('c-greet','d',1+(t-T1)*FPS)}
+ else if(t<T3){paint('c-greet','d',9)}
+ else if(t<T4){paint('c-greet','d',10+(t-T3)*FPS)}
+ else if(t<T5){paint('c-greet','d',N.d-1)}
+ else if(t<T6){const u=(t-T5)/FADE;greet.style.opacity=1-u;cg.style.filter=`blur(${u*10}px)`;cg.style.transform=`scale(${1+u*0.06})`}
+ else{introDone=true;greet.style.opacity=0}
+};
+
+// ---- print: smooth crossfade between layers + nozzle sprite gliding along the far edge of the current layer
+let PROJ=null,NOZ=null,noz=new Image();
+fetch('q_proj.json').then(r=>r.json()).then(j=>{PROJ=j.proj;NOZ=j.tip}).catch(()=>{});
+noz.src='q_nozzle.webp';
+const drawPrint=(f,now)=>{const c=$('c-print');fit(c);const x=c.getContext('2d'),W=c.width;
+ const a=Math.floor(f),b=Math.min(N.q-1,a+1),u=f-a,A=pick('q',a),B=pick('q',b);
+ x.clearRect(0,0,W,c.height);
+ if(A){x.globalAlpha=1;x.drawImage(A,0,0,W,W)}
+ if(B&&u>0.01){x.globalAlpha=u;x.drawImage(B,0,0,W,W);x.globalAlpha=1}
+ if(PROJ&&NOZ&&noz.complete&&noz.naturalWidth&&f<N.q-1.2){
+  const P=PROJ[a]||PROJ[a-1],Q=PROJ[b]||P;if(!P)return;
+  const lerp=(m,n)=>m+(n-m)*u,x0=lerp(P.x0,Q.x0),x1=lerp(P.x1,Q.x1),y=lerp(P.y,Q.y);
+  const ph=still?0.5:0.5-0.5*Math.cos(now/1000*Math.PI/1.7);
+  const tx=x0+(x1-x0)*(0.08+0.84*ph),ty=y;
+  x.drawImage(noz,(tx-NOZ[0])*W,((1-ty)-(1-NOZ[1]))*W,W,W)}
+ cvs['c-print']=null};
+
+// ---- scroll sequence
+const seq=$('seq');
+// ---- paged scrolling: one gesture = one stage, smooth tween, nothing can be skipped
+const STOPS=[0,0.27,0.56,0.82,'reg'];
+const stopY=i=>{const v=STOPS[i];if(v==='reg'){const r=$('reg');return Math.min(r.offsetTop,document.documentElement.scrollHeight-innerHeight)}return Math.round(seq.offsetTop+v*(seq.offsetHeight-innerHeight))};
+let page=0,anim=null,quietUntil=0,acc=0;
+const nearest=()=>{let b=0,d=1e9;for(let i=0;i<STOPS.length;i++){const x=Math.abs(stopY(i)-scrollY);if(x<d){d=x;b=i}}return b};
+const go=i=>{i=Math.max(0,Math.min(STOPS.length-1,i));const y0=scrollY,y1=stopY(i),t0=performance.now(),D=still?1:900;page=i;
+ if(anim)cancelAnimationFrame(anim);
+ const stepA=now=>{const u=Math.min(1,(now-t0)/D),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;scrollTo(0,y0+(y1-y0)*e);if(u<1)anim=requestAnimationFrame(stepA);else{anim=null;quietUntil=performance.now()+350}};
+ anim=requestAnimationFrame(stepA)};
+const busy=()=>anim!==null||performance.now()<quietUntil;
+const typing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+addEventListener('wheel',e=>{e.preventDefault();if(busy()){acc=0;return}acc+=e.deltaY;if(Math.abs(acc)>35){const d=Math.sign(acc);acc=0;go(nearest()+d)}},{passive:false});
+let ty=null;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(!typing()||page<STOPS.length-1)e.preventDefault()},{passive:false});
+addEventListener('touchend',e=>{if(ty===null)return;const dy=ty-(e.changedTouches[0]?.clientY??ty);ty=null;if(Math.abs(dy)<30||busy())return;go(nearest()+Math.sign(dy))},{passive:true});
+addEventListener('keydown',e=>{if(typing())return;const k=e.key;if(['ArrowDown','PageDown',' '].includes(k)){e.preventDefault();if(!busy())go(nearest()+1)}else if(['ArrowUp','PageUp'].includes(k)){e.preventDefault();if(!busy())go(nearest()-1)}else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(STOPS.length-1)}});
+addEventListener('resize',()=>{if(!anim)scrollTo(0,stopY(page))});
+const L={print:$('l-print'),build:$('l-build'),wink:$('l-wink')};
+const winkTxt=document.querySelector('#l-wink .txt'),buildCap=$('bcap');
+let winkPlay=null,winkWasIn=false,textShown=0,buildGo=false,bT=0,spinT0=null,played=false,lockY=null,stop2=false,prevS=0;
+const anchorY=f=>{const sq=$('seq');return sq.offsetTop+f*(sq.offsetHeight-innerHeight)};
+const lock=y=>{lockY=Math.round(y);scrollTo(0,lockY);document.body.style.touchAction='none'};
+const unlock=()=>{lockY=null;document.body.style.touchAction=''};
+const block=e=>{if(lockY!==null){e.preventDefault()}};
+addEventListener('wheel',block,{passive:false});addEventListener('touchmove',block,{passive:false});
+addEventListener('keydown',e=>{if(lockY!==null&&[' ','PageDown','PageUp','ArrowDown','ArrowUp','End','Home'].includes(e.key))e.preventDefault()});
+addEventListener('scroll',()=>{if(lockY!==null&&Math.abs(scrollY-lockY)>1)scrollTo(0,lockY)},{passive:true});
+const glow=$('glow'),spk=$('spark');
+const SP=Array.from({length:22},(_,i)=>{const a=Math.random()*Math.PI*2,r=0.26+Math.random()*0.2;return{x:0.5+Math.cos(a)*r,y:0.46+Math.sin(a)*r*0.9,s:0.6+Math.random()*0.9,d:Math.random()*0.5,p:0.6+Math.random()*0.5}});
+const drawSparks=st=>{fit(spk);const x=spk.getContext('2d'),W=spk.width,H=spk.height;x.clearRect(0,0,W,H);if(st<0||st>1.8)return;
+ for(const p of SP){const t=st-p.d;if(t<0||t>p.p)continue;const a=Math.sin(Math.PI*t/p.p),R=Math.min(W,H)*0.018*p.s*a;
+  const cx=p.x*W,cy=p.y*H;x.save();x.translate(cx,cy);x.rotate(t*1.5);x.globalAlpha=a;x.fillStyle='#fff4d6';x.shadowColor='#ffe7a8';x.shadowBlur=R*2.5;
+  x.beginPath();for(let k=0;k<8;k++){const rr=k%2?R*0.22:R,ang=k*Math.PI/4;x.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr)}x.closePath();x.fill();x.restore()}};
+const PRINT_SEC=42;let printT=0,prevNow=0;
+const frame=now=>{
+ const fdt=Math.min(.1,(now-prevNow)/1000||0);
+ if(embedded&&prevNow&&now-prevNow>1200)restart();
+ prevNow=now;
+ introFrame(now);
+ const r=seq.getBoundingClientRect(),vh=innerHeight,s=clamp(-r.top/(r.height-vh));
+ if(s>0.004&&!introDone)skipIntro();
+ // intro text: appears after intro; moves down as the print comes in
+ const want=introDone?1:0;textShown+=(want-textShown)*0.14;
+ const down=ss(0.01,0.13,s);
+ introText.style.opacity=textShown*(1-ss(0.05,0.12,s));
+ introText.style.transform=`translateY(${down*60}vh)`;
+ // print layer: enters from top, prints, then leaves upward
+ const pin=ss(0.02,0.16,s),pout=ss(0.42,0.54,s);
+ $('print-cap').style.opacity=ss(0.12,0.18,s);
+ L.print.style.opacity=pin>0.001&&pout<0.999?1:0;
+ L.print.style.transform=`translateY(${(-1+pin)*80-pout*105}vh)`;
+ const onPrint=pin>0.6&&pout<0.4;
+ if(onPrint&&!still)printT=Math.min(1,printT+fdt/PRINT_SEC);
+ if(still&&pin>0)printT=1;
+ if(pin>0)drawPrint(printT*(N.q-1),now);
+ // 02/03: one goat on one canvas the whole time; captions crossfade; the goat is nudged down as 03 arrives from the top
+ const bin=ss(0.42,0.54,s),k=ss(0.66,0.78,s);
+ L.build.style.opacity=bin>0.001?1:0;
+ L.build.style.transform=`translateY(${(1-bin)*100}vh)`;
+ $('c-build').style.transform=`translateY(${k*9}vh)`;
+ buildCap.style.opacity=1-ss(0.6,0.68,s);buildCap.style.translate=`0 ${ss(0.6,0.68,s)*4}vh`;
+ if(s<0.47){buildGo=false;bT=0;spinT0=null}
+ if(!buildGo&&s>0.548)buildGo=true;
+ if(buildGo&&bT<1)bT=still?1:Math.min(1,bT+fdt/1.1);
+ if(bT>=1&&spinT0===null)spinT0=now;
+ const GF=spinT0===null?['s',(bT*bT*(3-2*bT))*35]:['w',still?23:Math.min(23,(now-spinT0)/1000*30)];
+ if(bin>0)paint('c-build',GF[0],GF[1]);
+ const st=spinT0===null?-1:(now-spinT0)/1000;
+ glow.style.opacity=st<0?0:Math.min(1,st/0.25)*(1-ss(0.9,1.6,st));
+ drawSparks(st);
+ $('l-fx').style.opacity=bin>0.5?1:0;
+ $('l-fx').style.transform=`translateY(${k*9}vh)`;
+ L.wink.style.opacity=k>0?1:0;
+ winkTxt.style.opacity=k;winkTxt.style.translate=`0 ${(k-1)*16}vh`;
+ runFrame(now);
+ requestAnimationFrame(frame);
+};
+
+// ---- background runner in registration
+const reg=$('reg'),run=$('run');
+let rx=0.15,dir=1,lastT=0;
+const runFrame=now=>{
+ const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;
+ const rr=reg.getBoundingClientRect();if(rr.bottom<0||rr.top>innerHeight||!F.h||!F.h.n)return;
+ const W=reg.clientWidth,H=reg.clientHeight,size=run.clientWidth;
+ const ph=still?0:(now/1000*FPS/12)%1;
+ if(!still){rx+=dir*dt*0.07;if(rx>0.92){rx=0.92;dir=-1}if(rx<0.02){rx=0.02;dir=1}}
+ paint('run','h',ph*12);
+ const ct=$('card').offsetTop,y=Math.max(10,ct*0.55-size*0.5);
+ run.style.transform=`translate(${rx*(W-size)}px,${y}px) scaleX(${dir})`;
+};
+requestAnimationFrame(frame);
+
+// ---- form
+const f=$('f'),msg=$('msg'),btn=$('btn');
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('nm').value.trim(),email=$('em').value.trim(),group=$('gr').value.trim();
+ if(name.length<3){msg.textContent='Напиши имя и фамилию';$('nm').focus();return}
+ if(group.length<2){msg.textContent='Впиши свою группу';$('gr').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Проверь почту';$('em').focus();return}
+ btn.disabled=true;msg.textContent='Отправляем…';
+ try{
+  const res=await fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({'Имя и фамилия':name,'Группа':group,'Почта':email,_replyto:email,_subject:'Запись на мастер-класс «Собери козлика»',_template:'table',_captcha:'false'})});
+  const j=await res.json();
+  if(!(j.success===true||j.success==='true'))throw new Error(j.message||'fail');
+  $('card').classList.add('sent');f.reset();msg.textContent='';
+ }catch(err){msg.textContent='Не получилось отправить. Попробуй ещё раз чуть позже.'}
+ btn.disabled=false;
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
