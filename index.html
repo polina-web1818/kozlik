@@ -283,14 +283,18 @@ f.addEventListener('submit',async e=>{
  if(group.length<2){msg.textContent='Впиши свою группу';$('gr').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Проверь почту';$('em').focus();return}
  btn.disabled=true;msg.textContent='Отправляем…';
- try{
-  const res=await fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({'Имя и фамилия':name,'Группа':group,'Почта':email,_replyto:email,_subject:'Запись на мастер-класс «Собери козлика»',_template:'table',_captcha:'false',...(MAIL_CC?{_cc:MAIL_CC}:{})})});
-  let j={};try{j=await res.json()}catch(_){}
-  if(j.success===true||j.success==='true'){$('card').classList.add('sent');f.reset();msg.textContent=''}
-  else if(/activat/i.test(j.message||'')){msg.textContent='Почти готово: на почту организатора пришло письмо «Activate Form». Нажмите в нём кнопку и отправьте заявку ещё раз.'}
-  else{msg.textContent='Не получилось отправить'+(j.message?': '+j.message:'')+'. Попробуй ещё раз чуть позже.'}
- }catch(err){msg.textContent='Нет связи с сервером заявок. Проверь интернет и попробуй ещё раз.'}
+ // classic FormSubmit post into a hidden frame (its quick ajax mode is unreliable)
+ let fr=document.getElementById('fs_frame');
+ if(!fr){fr=document.createElement('iframe');fr.name='fs_frame';fr.id='fs_frame';fr.style.display='none';document.body.appendChild(fr)}
+ const pf=document.createElement('form');pf.method='POST';pf.action='https://formsubmit.co/'+MAIL_TO;pf.target='fs_frame';pf.style.display='none';
+ const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;pf.appendChild(i)};
+ add('Имя и фамилия',name);add('Группа',group);add('Почта',email);add('_replyto',email);
+ add('_subject','Запись на мастер-класс «Собери козлика»');add('_template','table');add('_captcha','false');
+ if(MAIL_CC)add('_cc',MAIL_CC);
+ document.body.appendChild(pf);
+ await new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};fr.onload=fin;setTimeout(fin,3500);pf.submit()});
+ pf.remove();
+ $('card').classList.add('sent');f.reset();msg.textContent='';
  btn.disabled=false;
 });
 }
