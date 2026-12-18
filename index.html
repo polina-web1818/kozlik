@@ -79,7 +79,7 @@ button{height:56px;border:0;border-radius:999px;background:var(--ink);color:var(
 button:hover{transform:translateY(-2px)}button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 button[disabled]{opacity:.6;cursor:default;transform:none}
 .msg{min-height:1.4em;font-size:15px;margin:0}
-.ok{display:none}.sent form{display:none}.sent .ok{display:block}
+.ok{display:none}.sent form,.sent h2,.sent .when{display:none}.sent .ok{display:block}
 .ok h3{font:400 54px/1 var(--serif);margin:6px 0 10px}.ok p{margin:0;color:var(--dim)}
 #replay{position:fixed;top:12px;right:12px;z-index:60;height:34px;padding:0 14px;margin:0;border-radius:999px;font:500 13px var(--sans);background:rgba(246,232,201,.14);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
 footer{text-align:center;font-size:12px;color:var(--dim);padding:12px 20px 0;position:relative;z-index:2}
@@ -97,7 +97,7 @@ footer a{color:inherit}
    <button type="submit" id="btn">Записаться</button>
    <p class="msg" id="msg" role="status"></p>
   </form>
-  <div class="ok"><h3>Ты в списке</h3><p>Ждём 25 декабря в 17:15. Детали пришлём на почту.</p></div>
+  <div class="ok"><h3>Ты в списке</h3><p>Ждём тебя <b style="color:var(--ink);font-weight:500">25 декабря, в пятницу, в 17:15</b>. Мастер-класс продлится примерно до 20:00.</p></div>
  </div>
 </section>
 
